@@ -1,1 +1,383 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How pissed is Rahul right now?</title><style>*{box-sizing:border-box}body{background:#080808;color:#eee;font:15px monospace;margin:0}main{max-width:1200px;margin:auto;padding:24px}header{border-bottom:2px solid #eee;display:flex;justify-content:space-between;align-items:center;padding-bottom:16px}h1{font-size:clamp(24px,4vw,42px);text-align:center}small,footer{color:#aaa}button{background:#222;color:white;border:1px solid #777;padding:10px;font:inherit;cursor:pointer}.layout{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:20px;align-items:center}.hero{text-align:center}.hero img{width:100%;max-width:320px;image-rendering:pixelated}#score{font-size:80px;font-weight:bold;letter-spacing:-6px}#status{font-weight:bold;font-size:18px}article{border:1px solid #555;padding:14px;margin:12px 0;animation:pop .4s both}article a{color:#eee;text-decoration:none;line-height:1.5}article a:hover{text-decoration:underline}article small{display:block;margin-top:8px}#bars{display:flex;gap:3px;margin:20px 0}#bars i{flex:1;height:16px}footer{border-top:1px solid #555;padding-top:20px;line-height:1.6}footer a{color:#aaa}@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}@media(max-width:700px){.layout{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1;grid-row:1}header{gap:10px}}@media(prefers-reduced-motion:reduce){article{animation:none}}</style><main><header><b>HOW PISSED IS RAHUL RIGHT NOW?.</b><button id="refresh">REFRESH NEWS</button></header><h1>RAHUL GANDHI</h1><div class="layout"><aside id="left"></aside><div class="hero"><img id="face" alt="Satirical pixel portrait"><div id="score">--</div><div id="status">WAITING FOR NEWS</div><div id="bars"></div><small id="updated"></small></div><aside id="right"></aside></div><p id="message" role="status"></p><footer>Political satire, not a measurement of personal emotions. Automatic headline-based heuristic, not AI fact checking. Baseline 40; recent explicit Congress/Rahul headlines adjust the score. Unclear headlines remain neutral. Sources are Google News indexed reports; direct X feed is not connected. <a href="https://x.com/RahulGandhi">Public X profile</a>.</footer></main><script src="portraits.js"></script><script>const $=id=>document.getElementById(id);const labels=['CHILLED','WATCHING CLOSELY','ANNOYED','HEATING UP','VERY PISSED','FULL MELTDOWN'];$('face').src=portraits[0];function draw(d){let v=d.score;$('score').textContent=v===null?'--':v+'%';$('status').textContent=v===null?'NO CURRENT DATA':labels[Math.round(v/20)];$('face').src=portraits[Math.round((v??0)/20)];$('score').style.color=`hsl(${110-(v??0)*1.1},90%,55%)`;$('bars').replaceChildren(...Array.from({length:25},(_,i)=>{let e=document.createElement('i');e.style.background=i*4<(v??0)?`hsl(${110-i*4.5},90%,50%)`:'#333';return e}));$('left').replaceChildren();$('right').replaceChildren();d.events.forEach((e,i)=>{let a=document.createElement('article'),p=document.createElement('b'),l=document.createElement('a'),s=document.createElement('small');p.textContent=(e.points>0?'+':'')+e.points+' POINTS';p.style.color=e.points>0?'#ff5945':e.points<0?'#9cdd70':'#aaa';a.style.borderColor=p.style.color;l.textContent=e.title;l.href=e.url.startsWith('https://')?e.url:'#';l.target='_blank';l.rel='noopener noreferrer';s.textContent=e.source+' · '+e.date;a.append(p,document.createElement('br'),l,s);a.style.animationDelay=i*.12+'s';$(i%2?'right':'left').append(a)});$('updated').textContent='Checked '+new Date(d.checked*1000).toLocaleString();$('message').textContent=d.stale?'Showing cached data; refresh failed.':d.errors.length?'Some feeds unavailable.':d.events.length?'Automatic refresh every 15 minutes.':'No relevant recent headlines found.'}async function refresh(){$('refresh').disabled=true;try{let r=await fetch('/api/news');if(!r.ok)throw Error();draw(await r.json())}catch(e){$('message').textContent='News server unavailable. No new score calculated.'}finally{$('refresh').disabled=false}}$('refresh').onclick=refresh;refresh();setInterval(refresh,900000);</script></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>How pissed is Rahul right now?</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #eee;
+  font: 15px monospace;
+  margin: 0;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+header {
+  border-bottom: 2px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+}
+
+h1 {
+  font-size: clamp(24px,4vw,42px);
+  text-align: center;
+}
+
+small, footer {
+  color: #aaa;
+}
+
+button {
+  background: #222;
+  color: white;
+  border: 1px solid #777;
+  padding: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.hero {
+  text-align: center;
+}
+
+.hero img {
+  width: 100%;
+  max-width: 320px;
+  image-rendering: pixelated;
+}
+
+#score {
+  font-size: 100px;
+  font-weight: bold;
+  letter-spacing: -7px;
+  color: #ff3020;
+}
+
+#status {
+  font-weight: bold;
+  font-size: 18px;
+  color: #ff4932;
+}
+
+article {
+  border: 1px solid #555;
+  padding: 14px;
+  margin: 12px 0;
+  animation: pop .4s both;
+}
+
+article a {
+  color: #eee;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+article a:hover {
+  text-decoration: underline;
+}
+
+article small {
+  display: block;
+  margin-top: 8px;
+}
+
+#bars {
+  display: flex;
+  gap: 3px;
+  margin: 20px 0;
+}
+
+#bars i {
+  flex: 1;
+  height: 16px;
+}
+
+footer {
+  border-top: 1px solid #555;
+  padding-top: 20px;
+  line-height: 1.6;
+}
+
+footer a {
+  color: #aaa;
+}
+
+.editorial {
+  font-size: 10px;
+  color: #999;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media(max-width:700px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+
+  header {
+    gap: 10px;
+  }
+
+  #score {
+    font-size: 80px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  article {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <b>HOW PISSED IS RAHUL RIGHT NOW?</b>
+  <button id="refresh">REFRESH NEWS</button>
+</header>
+
+<h1>RAHUL GANDHI</h1>
+
+<div class="layout">
+
+  <aside id="left"></aside>
+
+  <div class="hero">
+
+    <img id="face" alt="Satirical pixel portrait">
+
+    <div id="score">90%</div>
+
+    <div id="status">NEARING MELTDOWN</div>
+
+    <div id="bars"></div>
+
+    <small id="updated">Fetching news...</small>
+
+    <div class="editorial">
+      MANUAL SATIRE SETTING
+    </div>
+
+  </div>
+
+  <aside id="right"></aside>
+
+</div>
+
+<p id="message" role="status"></p>
+
+<footer>
+  Political satire, not a measurement of personal
+  emotions. The caricature percentage is a manually
+  selected comic setting. News headlines are
+  automatically retrieved from Google News indexed
+  reports. Direct X integration is not connected.
+
+  <a href="https://x.com/RahulGandhi"
+     target="_blank"
+     rel="noopener noreferrer">
+    Rahul Gandhi on X
+  </a>.
+</footer>
+
+</main>
+
+<script src="portraits.js"></script>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+// MANUAL SATIRICAL CARICATURE SETTING
+// Change this number whenever desired.
+
+const SATIRE_LEVEL = 90;
+
+const labels = [
+  'CHILLED',
+  'WATCHING CLOSELY',
+  'ANNOYED',
+  'HEATING UP',
+  'VERY PISSED',
+  'FULL MELTDOWN'
+];
+
+function drawFace() {
+
+  const v = Math.max(0, Math.min(100, SATIRE_LEVEL));
+
+  $('score').textContent = v + '%';
+
+  $('status').textContent =
+    v === 90
+    ? 'NEARING MELTDOWN'
+    : labels[Math.round(v / 20)];
+
+  $('face').src = portraits[Math.round(v / 20)];
+
+  $('score').style.color =
+    `hsl(${110 - v * 1.1},90%,55%)`;
+
+  $('bars').replaceChildren(
+    ...Array.from({length:25}, (_,i) => {
+
+      let e = document.createElement('i');
+
+      e.style.background =
+        i * 4 < v
+        ? `hsl(${110-i*4.5},90%,50%)`
+        : '#333';
+
+      return e;
+
+    })
+  );
+}
+
+function draw(d) {
+
+  drawFace();
+
+  $('left').replaceChildren();
+  $('right').replaceChildren();
+
+  const events = Array.isArray(d.events)
+    ? d.events
+    : [];
+
+  events.forEach((e,i) => {
+
+    let a = document.createElement('article');
+    let p = document.createElement('b');
+    let l = document.createElement('a');
+    let s = document.createElement('small');
+
+    p.textContent = 'POLITICAL UPDATE';
+    p.style.color = '#ff5945';
+
+    a.style.borderColor = '#555';
+
+    l.textContent = e.title;
+
+    l.href =
+      typeof e.url === 'string' &&
+      e.url.startsWith('https://')
+      ? e.url
+      : '#';
+
+    l.target = '_blank';
+    l.rel = 'noopener noreferrer';
+
+    s.textContent = e.source + ' · ' + e.date;
+
+    a.append(
+      p,
+      document.createElement('br'),
+      l,
+      s
+    );
+
+    a.style.animationDelay = i * .18 + 's';
+
+    $(i % 2 ? 'right' : 'left').append(a);
+
+  });
+
+  $('updated').textContent =
+    d.checked
+    ? 'News checked ' +
+      new Date(d.checked * 1000).toLocaleString()
+    : 'News update time unavailable';
+
+  $('message').textContent =
+    d.stale
+    ? 'Showing cached news; refresh failed.'
+    : d.errors && d.errors.length
+    ? 'Some news feeds are unavailable.'
+    : events.length
+    ? 'Automatic news refresh every 15 minutes.'
+    : 'No relevant recent headlines found.';
+
+}
+
+async function refresh() {
+
+  $('refresh').disabled = true;
+  $('refresh').textContent = 'UPDATING...';
+
+  try {
+
+    let r = await fetch('/api/news', {
+      cache: 'no-store'
+    });
+
+    if (!r.ok) throw Error('News unavailable');
+
+    draw(await r.json());
+
+  } catch(e) {
+
+    $('message').textContent =
+      'News server unavailable. Please try again.';
+
+  } finally {
+
+    $('refresh').disabled = false;
+    $('refresh').textContent = 'REFRESH NEWS';
+
+  }
+
+}
+
+drawFace();
+
+$('refresh').onclick = refresh;
+
+refresh();
+
+setInterval(refresh,900000);
+
+</script>
+</body>
+</html>
