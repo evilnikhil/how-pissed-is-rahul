@@ -2,12 +2,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>How pissed is Rahul right now?</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -20,7 +22,7 @@ body {
 }
 
 main {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: auto;
   padding: 24px;
 }
@@ -31,11 +33,18 @@ header {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 16px;
+  gap: 15px;
+}
+
+header b {
+  font-size: 18px;
 }
 
 h1 {
-  font-size: clamp(24px,4vw,42px);
+  font-size: clamp(28px,4vw,44px);
   text-align: center;
+  letter-spacing: -2px;
+  margin: 35px 0 20px;
 }
 
 small, footer {
@@ -43,12 +52,28 @@ small, footer {
 }
 
 button {
-  background: #222;
+  background: #181818;
   color: white;
   border: 1px solid #777;
-  padding: 10px;
+  padding: 12px;
   font: inherit;
   cursor: pointer;
+}
+
+button:hover {
+  background: #333;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+.live-indicator {
+  color: #83db65;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-top: 20px;
 }
 
 .layout {
@@ -64,27 +89,31 @@ button {
 
 .hero img {
   width: 100%;
-  max-width: 320px;
+  max-width: 340px;
   image-rendering: pixelated;
 }
 
 #score {
-  font-size: 100px;
-  font-weight: bold;
-  letter-spacing: -7px;
+  font-size: 110px;
+  font-weight: 900;
+  letter-spacing: -8px;
   color: #ff3020;
+  line-height: 1;
 }
 
 #status {
   font-weight: bold;
-  font-size: 18px;
+  font-size: 19px;
   color: #ff4932;
+  margin-top: 15px;
+  letter-spacing: 2px;
 }
 
 article {
-  border: 1px solid #555;
-  padding: 14px;
+  border: 1px solid #444;
+  padding: 16px;
   margin: 12px 0;
+  background: #111;
   animation: pop .4s both;
 }
 
@@ -92,6 +121,10 @@ article a {
   color: #eee;
   text-decoration: none;
   line-height: 1.5;
+  font-size: 14px;
+  font-weight: bold;
+  display: block;
+  margin-top: 8px;
 }
 
 article a:hover {
@@ -100,7 +133,36 @@ article a:hover {
 
 article small {
   display: block;
-  margin-top: 8px;
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+article.breaking {
+  border-color: #ff3020;
+  background: #1a0805;
+}
+
+article.breaking b {
+  color: #ff3020;
+  animation: blink 1.5s infinite;
+}
+
+article.just-in {
+  border-color: #ff9a32;
+}
+
+article.just-in b {
+  color: #ff9a32;
+}
+
+article.today b {
+  color: #aaa;
+}
+
+.news-label {
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 #bars {
@@ -114,278 +176,40 @@ article small {
   height: 16px;
 }
 
-footer {
-  border-top: 1px solid #555;
-  padding-top: 20px;
-  line-height: 1.6;
-}
-
-footer a {
-  color: #aaa;
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #777;
+  margin-bottom: 20px;
 }
 
 .editorial {
   font-size: 10px;
-  color: #999;
+  color: #888;
   letter-spacing: 2px;
   margin-top: 12px;
 }
 
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+#message {
+  text-align: center;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 20px 0;
 }
 
-@media(max-width:700px) {
-  .layout {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero {
-    grid-column: 1/-1;
-    grid-row: 1;
-  }
-
-  header {
-    gap: 10px;
-  }
-
-  #score {
-    font-size: 80px;
-  }
+#updated {
+  font-size: 11px;
+  line-height: 1.6;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  article {
-    animation: none;
-  }
-}
-</style>
-</head>
+/* SIX STAGES */
 
-<body>
-<main>
-
-<header>
-  <b></b>
-  <button id="refresh">REFRESH NEWS</button>
-</header>
-
-<h1>HOW PISSED IS RAHUL RIGHT NOW?</h1>
-
-<div class="layout">
-
-  <aside id="left"></aside>
-
-  <div class="hero">
-
-    <img id="face" alt="Satirical pixel portrait">
-
-    <div id="score">90%</div>
-
-    <div id="status">NEARING MELTDOWN</div>
-
-    <div id="bars"></div>
-
-    <small id="updated">Fetching news...</small>
-
-    <div class="editorial">
-      MANUAL SATIRE SETTING
-    </div>
-
-  </div>
-
-  <aside id="right"></aside>
-
-</div>
-
-<p id="message" role="status"></p>
-
-<footer>
-  Political satire, not a measurement of personal
-  emotions. The caricature percentage is a manually
-  selected comic setting. News headlines are
-  automatically retrieved from Google News indexed
-  reports. Direct X integration is not connected.
-
-  <a href="https://x.com/RahulGandhi"
-     target="_blank"
-     rel="noopener noreferrer">
-    Rahul Gandhi on X
-  </a>.
-</footer>
-
-</main>
-
-<script src="portraits.js"></script>
-
-<script>
-
-const $ = id => document.getElementById(id);
-
-// MANUAL SATIRICAL CARICATURE SETTING
-// Change this number whenever desired.
-
-const SATIRE_LEVEL = 90;
-
-const labels = [
-  'CHILLED',
-  'WATCHING CLOSELY',
-  'ANNOYED',
-  'HEATING UP',
-  'VERY PISSED',
-  'FULL MELTDOWN'
-];
-
-function drawFace() {
-
-  const v = Math.max(0, Math.min(100, SATIRE_LEVEL));
-
-  $('score').textContent = v + '%';
-
-  $('status').textContent =
-    v === 90
-    ? 'NEARING MELTDOWN'
-    : labels[Math.round(v / 20)];
-
-  $('face').src = portraits[Math.round(v / 20)];
-
-  $('score').style.color =
-    `hsl(${110 - v * 1.1},90%,55%)`;
-
-  $('bars').replaceChildren(
-    ...Array.from({length:25}, (_,i) => {
-
-      let e = document.createElement('i');
-
-      e.style.background =
-        i * 4 < v
-        ? `hsl(${110-i*4.5},90%,50%)`
-        : '#333';
-
-      return e;
-
-    })
-  );
-}
-
-function draw(d) {
-
-  drawFace();
-
-  $('left').replaceChildren();
-  $('right').replaceChildren();
-
-  const events = Array.isArray(d.events)
-    ? d.events
-    : [];
-
-  events.forEach((e,i) => {
-
-    let a = document.createElement('article');
-    let p = document.createElement('b');
-    let l = document.createElement('a');
-    let s = document.createElement('small');
-
-    p.textContent = 'POLITICAL UPDATE';
-    p.style.color = '#ff5945';
-
-    a.style.borderColor = '#555';
-
-    l.textContent = e.title;
-
-    l.href =
-      typeof e.url === 'string' &&
-      e.url.startsWith('https://')
-      ? e.url
-      : '#';
-
-    l.target = '_blank';
-    l.rel = 'noopener noreferrer';
-
-    s.textContent = e.source + ' · ' + e.date;
-
-    a.append(
-      p,
-      document.createElement('br'),
-      l,
-      s
-    );
-
-    a.style.animationDelay = i * .18 + 's';
-
-    $(i % 2 ? 'right' : 'left').append(a);
-
-  });
-
-  $('updated').textContent =
-    d.checked
-    ? 'News checked ' +
-      new Date(d.checked * 1000).toLocaleString()
-    : 'News update time unavailable';
-
-  $('message').textContent =
-    d.stale
-    ? 'Showing cached news; refresh failed.'
-    : d.errors && d.errors.length
-    ? 'Some news feeds are unavailable.'
-    : events.length
-    ? 'Automatic news refresh every 15 minutes.'
-    : 'No relevant recent headlines found.';
-
-}
-
-async function refresh() {
-
-  $('refresh').disabled = true;
-  $('refresh').textContent = 'UPDATING...';
-
-  try {
-
-    let r = await fetch('/api/news', {
-      cache: 'no-store'
-    });
-
-    if (!r.ok) throw Error('News unavailable');
-
-    draw(await r.json());
-
-  } catch(e) {
-
-    $('message').textContent =
-      'News server unavailable. Please try again.';
-
-  } finally {
-
-    $('refresh').disabled = false;
-    $('refresh').textContent = 'REFRESH NEWS';
-
-  }
-
-}
-
-drawFace();
-
-$('refresh').onclick = refresh;
-
-refresh();
-
-setInterval(refresh,900000);
-
-</script>
-  
-<style>
 .stage-index {
-  max-width: 1200px;
-  margin: 30px auto;
-  padding: 30px 24px;
-  border-top: 2px solid #555;
+  margin: 40px auto 0;
+  padding: 35px 0;
+  border-top: 2px solid #444;
   text-align: center;
 }
 
@@ -454,10 +278,125 @@ setInterval(refresh,900000);
   margin-top: 12px;
 }
 
+/* VISITOR COUNTER */
+
+.visitor-counter {
+  margin: 20px auto 0;
+  padding: 40px 20px;
+  border-top: 1px solid #333;
+  text-align: center;
+}
+
+.visitor-heading {
+  color: #999;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.visitor-display {
+  display: inline-block;
+  padding: 14px 20px;
+  background: #151515;
+  border: 1px solid #444;
+  box-shadow: 0 0 25px #ff302015;
+}
+
+.visitor-display img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
+.visitor-copy {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.visitor-footer {
+  font-size: 10px;
+  color: #666;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+footer {
+  border-top: 1px solid #333;
+  padding: 25px 0;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+  color: #777;
+}
+
+footer a {
+  color: #aaa;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
 @media(max-width:700px) {
+
+  main {
+    padding: 16px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+
+  header b {
+    font-size: 14px;
+  }
+
+  header button {
+    font-size: 10px;
+  }
+
+  #score {
+    font-size: 90px;
+  }
+
   .stage-grid {
     grid-template-columns: repeat(3,1fr);
   }
+
+  article {
+    padding: 12px;
+  }
+
+  article a {
+    font-size: 12px;
+  }
+
+  .stage-number {
+    font-size: 26px;
+  }
+
 }
 
 @media(max-width:380px) {
@@ -465,7 +404,71 @@ setInterval(refresh,900000);
     grid-template-columns: repeat(2,1fr);
   }
 }
+
+@media(prefers-reduced-motion:reduce) {
+  article,
+  article.breaking b {
+    animation: none;
+  }
+  .stage-card {
+    transition: none;
+  }
+}
+
 </style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+  <b>HOW PISSED IS RAHUL RIGHT NOW?</b>
+  <button id="refresh">REFRESH NEWS</button>
+</header>
+
+<div class="live-indicator" id="feedStatus">
+  CONNECTING TO NEWS FEED
+</div>
+
+<h1>RAHUL GANDHI</h1>
+
+<div class="layout">
+
+  <aside id="left"></aside>
+
+  <div class="hero">
+
+    <img id="face" alt="Satirical pixel portrait">
+
+    <div id="score">90%</div>
+
+    <div id="status">NEARING MELTDOWN</div>
+
+    <div id="bars"></div>
+
+    <div class="meter-labels">
+      <span>INNER PEACE</span>
+      <span>OUTER COMBUSTION</span>
+    </div>
+
+    <small id="updated">
+      Fetching today's news...
+    </small>
+
+    <div class="editorial">
+      MANUAL SATIRE SETTING
+    </div>
+
+  </div>
+
+  <aside id="right"></aside>
+
+</div>
+
+<p id="message" role="status"></p>
+
+<!-- SIX STAGES -->
 
 <section class="stage-index">
 
@@ -477,25 +480,87 @@ setInterval(refresh,900000);
 
   <div class="stage-grid" id="stageGrid"></div>
 
-  <p style="color:#666;font-size:11px;margin-top:30px">
-    Six expressions. One fictional thermometer.
-    Political satire, not a psychological assessment.
-  </p>
+</section>
+
+<!-- VISITOR COUNTER -->
+
+<section class="visitor-counter">
+
+  <div class="visitor-heading">
+    YOU ARE NOT ALONE.
+  </div>
+
+  <div class="visitor-display">
+
+    <img
+      src="https://hits.sh/how-pissed-is-rahul.onrender.com.svg?style=flat-square&label=VISITS&color=ff3020&labelColor=151515"
+      alt="Total website visits"
+      onerror="this.alt='Counter temporarily unavailable'">
+
+  </div>
+
+  <div class="visitor-copy">
+    Apparently, curiosity is contagious.
+  </div>
+
+  <div class="visitor-footer">
+    MADE FOR A COUNTRY THAT NEVER RUNS OUT OF NEWS.
+  </div>
 
 </section>
 
+<footer>
+
+  Political satire, not a measurement of personal
+  emotions. The percentage is a manually selected
+  comic setting. News headlines are automatically
+  retrieved from Google News indexed reports.
+  Direct X integration is not connected.
+  Publication times depend on the news feed.
+  The visitor counter records page views,
+  not verified unique visitors.
+
+  <br><br>
+
+  <a href="https://x.com/RahulGandhi"
+     target="_blank"
+     rel="noopener noreferrer">
+    Rahul Gandhi on X
+  </a>
+
+  &nbsp; | &nbsp;
+
+  <a href="https://news.google.com/search?q=Rahul%20Gandhi"
+     target="_blank"
+     rel="noopener noreferrer">
+    More political news
+  </a>
+
+</footer>
+
+</main>
+
+<script src="portraits.js"></script>
+
 <script>
+
+const $ = id => document.getElementById(id);
+
+/* MANUAL SATIRICAL SETTING */
+
+const SATIRE_LEVEL = 90;
+
 const rageStages = [
   {
     value: 0,
     label: 'CHILLED',
-    copy: 'Vietnam trip',
+    copy: 'Inner peace. Outer silence.',
     color: '#71d65b'
   },
   {
     value: 20,
     label: 'SLIGHTLY TRIGGERED',
-    copy: 'Have to call KC and Kharge',
+    copy: 'The eyebrow has entered the chat.',
     color: '#b7d94b'
   },
   {
@@ -513,119 +578,324 @@ const rageStages = [
   {
     value: 80,
     label: 'VERY PISSED',
-    copy: 'Have to call mom',
+    copy: 'Running out of diplomatic vocabulary.',
     color: '#ff5632'
   },
   {
     value: 100,
     label: 'FULL MELTDOWN',
-    copy: 'Stalin has sold out!',
+    copy: 'Even the pixels are sweating.',
     color: '#ff2020'
   }
 ];
 
-const selectedStage = Math.round(SATIRE_LEVEL / 20);
+function drawFace() {
 
-document.getElementById('stageGrid').innerHTML =
-  rageStages.map((stage,i) => `
-    <div class="stage-card ${i === selectedStage ? 'active' : ''}">
+  const v = Math.max(0, Math.min(100, SATIRE_LEVEL));
+  const stage = Math.round(v / 20);
 
-      <img src="${portraits[i]}"
-           alt="${stage.label} pixel caricature">
+  $('score').textContent = v + '%';
 
-      <div class="stage-number"
-           style="color:${stage.color}">
-        ${String(stage.value).padStart(2,'0')}%
+  $('status').textContent =
+    v === 90
+    ? 'NEARING MELTDOWN'
+    : rageStages[stage].label;
+
+  $('face').src = portraits[stage];
+
+  $('score').style.color =
+    `hsl(${110-v*1.1},90%,55%)`;
+
+  $('bars').replaceChildren(
+    ...Array.from({length:25}, (_,i) => {
+
+      const e = document.createElement('i');
+
+      e.style.background =
+        i * 4 < v
+        ? `hsl(${110-i*4.5},90%,50%)`
+        : '#333';
+
+      return e;
+
+    })
+  );
+
+}
+
+/* STAGE INDEX */
+
+function drawStages() {
+
+  const selectedStage =
+    Math.round(
+      Math.max(0, Math.min(100, SATIRE_LEVEL)) / 20
+    );
+
+  $('stageGrid').innerHTML =
+    rageStages.map((stage,i) => `
+
+      <div class="stage-card
+        ${i === selectedStage ? 'active' : ''}">
+
+        <img src="${portraits[i]}"
+             alt="${stage.label} caricature">
+
+        <div class="stage-number"
+             style="color:${stage.color}">
+
+          ${String(stage.value).padStart(2,'0')}%
+
+        </div>
+
+        <div class="stage-label"
+             style="color:${stage.color}">
+
+          ${stage.label}
+
+        </div>
+
+        <div class="stage-copy">
+          ${stage.copy}
+        </div>
+
+        ${i === selectedStage
+          ? '<div class="stage-current">▲ SELECTED EXPRESSION</div>'
+          : ''}
+
       </div>
 
-      <div class="stage-label"
-           style="color:${stage.color}">
-        ${stage.label}
-      </div>
+    `).join('');
 
-      <div class="stage-copy">
-        ${stage.copy}
-      </div>
+}
 
-      ${i === selectedStage
-        ? '<div class="stage-current">▲ SELECTED EXPRESSION</div>'
-        : ''}
+/* NEWS TIMESTAMPS */
 
-    </div>
-  `).join('');
+function ageLabel(minutes) {
+
+  if (!Number.isFinite(minutes)) {
+    return 'Time unavailable';
+  }
+
+  if (minutes < 1) {
+    return 'Just now';
+  }
+
+  if (minutes < 60) {
+    return minutes + ' min ago';
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+
+  return hours + 'h ' + remaining + 'm ago';
+
+}
+
+function istDay(timestamp) {
+
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date(timestamp * 1000));
+
+}
+
+/* AUTOMATIC NEWS DISPLAY */
+
+function drawNews(d) {
+
+  $('left').replaceChildren();
+  $('right').replaceChildren();
+
+  const now = Date.now() / 1000;
+  const today = istDay(now);
+
+  const events = (
+    Array.isArray(d.events) ? d.events : []
+  )
+  .filter(e =>
+    Number.isFinite(e.timestamp) &&
+    e.timestamp <= now &&
+    istDay(e.timestamp) === today
+  )
+  .map(e => {
+
+    const minutes = Math.max(
+      0,
+      Math.floor((now-e.timestamp)/60)
+    );
+
+    return {
+      ...e,
+      minutes,
+      freshness:
+        minutes < 15 ? 'BREAKING' :
+        minutes < 60 ? 'JUST IN' :
+        'TODAY'
+    };
+
+  })
+  .sort((a,b) => b.timestamp-a.timestamp)
+  .slice(0,8);
+
+  events.forEach((e,i) => {
+
+    const a = document.createElement('article');
+    const p = document.createElement('b');
+    const l = document.createElement('a');
+    const s = document.createElement('small');
+
+    const freshness = e.freshness;
+
+    p.textContent =
+      freshness === 'BREAKING'
+      ? '● BREAKING'
+      : freshness;
+
+    p.className = 'news-label';
+
+    a.className =
+      freshness === 'BREAKING' ? 'breaking' :
+      freshness === 'JUST IN' ? 'just-in' :
+      'today';
+
+    l.textContent = e.title;
+
+    l.href =
+      typeof e.url === 'string' &&
+      e.url.startsWith('https://')
+      ? e.url
+      : '#';
+
+    l.target = '_blank';
+    l.rel = 'noopener noreferrer';
+
+    s.textContent =
+      (e.source || 'News report') + ' · ' +
+      (e.date || '') + ' · ' +
+      ageLabel(e.minutes);
+
+    a.append(p,l,s);
+
+    a.style.animationDelay = i * .15 + 's';
+
+    $(i % 2 ? 'right' : 'left').append(a);
+
+  });
+
+  const breakingCount = events.filter(
+    e => e.minutes < 15
+  ).length;
+
+  $('updated').textContent =
+    d.checked
+    ? 'News checked: ' +
+      new Date(d.checked * 1000)
+        .toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata'
+        }) + ' IST'
+    : 'News update time unavailable';
+
+  if (d.stale) {
+
+    $('feedStatus').textContent =
+      '● CACHED NEWS';
+
+    $('feedStatus').style.color = '#ff9a32';
+
+    $('message').textContent =
+      'News refresh failed. Showing available cached headlines.';
+
+  } else if (d.errors && d.errors.length) {
+
+    $('feedStatus').textContent =
+      '● PARTIAL NEWS FEED';
+
+    $('feedStatus').style.color = '#ff9a32';
+
+    $('message').textContent =
+      'Some news feeds are unavailable. Showing available reports.';
+
+  } else {
+
+    $('feedStatus').textContent =
+      '● NEWS FEED CONNECTED';
+
+    $('feedStatus').style.color = '#83db65';
+
+    $('message').textContent =
+      breakingCount
+      ? breakingCount +
+        ' breaking update(s) in the last 15 minutes. Checking every 60 seconds.'
+      : events.length
+      ? 'No fresh drama in the last 15 minutes. Showing today’s news.'
+      : 'No relevant headlines from today found. Checking again in 60 seconds.';
+
+  }
+
+}
+
+/* REFRESH EVERY MINUTE */
+
+let refreshing = false;
+
+async function refresh() {
+
+  if (refreshing) return;
+
+  refreshing = true;
+
+  $('refresh').disabled = true;
+  $('refresh').textContent = 'UPDATING...';
+
+  try {
+
+    const response = await fetch('/api/news', {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('News unavailable');
+    }
+
+    const data = await response.json();
+
+    drawNews(data);
+
+  } catch(error) {
+
+    $('feedStatus').textContent =
+      '● NEWS FEED UNAVAILABLE';
+
+    $('feedStatus').style.color = '#ff9a32';
+
+    $('message').textContent =
+      'News server unavailable. Retrying in 60 seconds.';
+
+  } finally {
+
+    refreshing = false;
+
+    $('refresh').disabled = false;
+    $('refresh').textContent = 'REFRESH NEWS';
+
+  }
+
+}
+
+drawFace();
+drawStages();
+
+$('refresh').onclick = refresh;
+
+refresh();
+
+setInterval(refresh,60000);
+
 </script>
-
-
-<style>
-.visitor-counter {
-  max-width: 1200px;
-  margin: 40px auto 0;
-  padding: 40px 20px;
-  border-top: 1px solid #333;
-  text-align: center;
-}
-
-.visitor-heading {
-  color: #999;
-  font-size: 7px;
-  font-weight: bold;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
-}
-
-.visitor-display {
-  display: inline-block;
-  padding: 14px 20px;
-  background: #151515;
-  border: 1px solid #444;
-  box-shadow: 0 0 25px #ff302015;
-}
-
-.visitor-display img {
-  display: block;
-  width: 100px;
-  max-width: 100%;
-  height: auto;
-}
-
-.visitor-copy {
-  color: #aaa;
-  font-size: 7px;
-  margin-top: 20px;
-  line-height: 1.6;
-}
-
-.visitor-footer {
-  font-size: 7px;
-  color: #666;
-  letter-spacing: 2px;
-  margin-top: 35px;
-}
-</style>
-
-<section class="visitor-counter">
-
-  <div class="visitor-heading">
-    YOU ARE NOT ALONE.
-  </div>
-
-  <div class="visitor-display">
-    <img
-      src="https://hits.sh/how-pissed-is-rahul.onrender.com.svg?style=flat-square&label=VISITS&color=ff3020&labelColor=151515"
-      alt="Total website visits"
-      onerror="this.alt='Counter temporarily unavailable'">
-  </div>
-
-  <div class="visitor-copy">
-    Apparently, curiosity is contagious.
-  </div>
-
-  <div class="visitor-footer">
-    MADE FOR A COUNTRY THAT NEVER RUNS OUT OF PERSONALITIES.
-  </div>
-
-</section>
 
 </body>
 </html>
-
