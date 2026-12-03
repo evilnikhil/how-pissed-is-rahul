@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -85,6 +85,7 @@ button:disabled {
 
 .hero {
   text-align: center;
+  min-width: 0;
 }
 
 .hero img {
@@ -239,7 +240,7 @@ article.today b {
 
 .stage-grid {
   display: grid;
-  grid-template-columns: repeat(6,1fr);
+  grid-template-columns: repeat(6,minmax(0,1fr));
   gap: 12px;
 }
 
@@ -373,7 +374,7 @@ footer a {
   }
 
   .layout {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 10px;
   }
 
@@ -395,7 +396,7 @@ footer a {
   }
 
   .stage-grid {
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3,minmax(0,1fr));
   }
 
   article {
@@ -415,7 +416,7 @@ footer a {
 @media(max-width:380px) {
 
   .stage-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
 }
@@ -544,12 +545,13 @@ footer a {
 
   Political satire. Not a psychological assessment.
 
-  The percentage is an automated comic index of
-  political headline intensity, not a measurement
-  of Rahul Gandhi's actual emotional state.
+  The percentage is an automated, deliberately
+  exaggerated comic index of political headline
+  intensity, not a measurement of Rahul Gandhi's
+  actual emotional state.
 
-  The algorithm uses keyword intensity, recency
-  and breaking news volume.
+  The algorithm uses keyword intensity, recency,
+  breaking news volume and an editorial comedy baseline.
 
   News headlines are automatically retrieved
   from Google News indexed reports.
@@ -586,7 +588,7 @@ footer a {
 
 const $ = id => document.getElementById(id);
 
-/* AUTOMATED SATIRE ENGINE */
+/* AUTOMATED SATIRE ENGINE V7 */
 
 let SATIRE_LEVEL = null;
 
@@ -594,44 +596,44 @@ const rageStages = [
 
   {
     value: 0,
-    label: 'CHILLED',
-    copy: 'Vietnam vibes.',
-    color: '#71d65b'
+    label: "CHILLED",
+    copy: "Inner peace. Outer silence.",
+    color: "#71d65b"
   },
 
   {
     value: 20,
-    label: 'SLIGHTLY TRIGGERED',
-    copy: 'The eyebrow has entered the chat.',
-    color: '#b7d94b'
+    label: "SLIGHTLY TRIGGERED",
+    copy: "The eyebrow has entered the chat.",
+    color: "#b7d94b"
   },
 
   {
     value: 40,
-    label: 'ANNOYED',
-    copy: 'The smile is now in opposition.',
-    color: '#f5d442'
+    label: "ANNOYED",
+    copy: "The smile is now in opposition.",
+    color: "#f5d442"
   },
 
   {
     value: 60,
-    label: 'HEATING UP',
-    copy: 'Deep breaths. Shallow patience.',
-    color: '#ff9a32'
+    label: "HEATING UP",
+    copy: "Deep breaths. Shallow patience.",
+    color: "#ff9a32"
   },
 
   {
     value: 80,
-    label: 'VERY PISSED',
+    label: "VERY PISSED",
     copy: "Even KC or Kharge can't calm him.",
-    color: '#ff5632'
+    color: "#ff5632"
   },
 
   {
     value: 100,
-    label: 'FULL MELTDOWN',
-    copy: 'Gonna call Stalin Idlivada.',
-    color: '#ff2020'
+    label: "FULL MELTDOWN",
+    copy: "Gonna call Stalin Idlivada.",
+    color: "#ff2020"
   }
 
 ];
@@ -676,7 +678,7 @@ function clamp(value,min,max) {
   return Math.max(min,Math.min(max,value));
 }
 
-/* CALCULATE POLITICAL TEMPERATURE */
+/* INCREASED SATIRE SENSITIVITY */
 
 function calculateSatireLevel(events) {
 
@@ -690,15 +692,17 @@ function calculateSatireLevel(events) {
 
   events.forEach(event => {
 
-    const headline = String(event.title || '')
+    const headline = String(event.title || "")
       .toLowerCase()
       .trim();
 
     if (!headline) return;
 
+    if (!Number.isFinite(event.timestamp)) return;
+
     const words = new Set(
       headline
-        .replace(/[^a-z0-9 ]/g,' ')
+        .replace(/[^a-z0-9 ]/g," ")
         .split(/\s+/)
         .filter(Boolean)
     );
@@ -727,8 +731,6 @@ function calculateSatireLevel(events) {
       0,
       (Date.now()/1000-event.timestamp)/60
     );
-
-    /* Older news gradually loses influence */
 
     const recency = Math.pow(.5,minutes/180);
 
@@ -761,13 +763,32 @@ function calculateSatireLevel(events) {
     breaking * 3
   );
 
+  const rawScore =
+    total / totalWeight + volumeBonus;
+
+  /* DELIBERATELY EXAGGERATED COMEDY BASELINE */
+
+  const satireScore =
+    50 + rawScore * 1.1;
+
   return Math.round(
-    clamp(
-      total/totalWeight + volumeBonus,
-      0,
-      100
-    )
+    clamp(satireScore,0,100)
   );
+
+}
+
+/* SAFE PORTRAIT LOADING */
+
+function getPortrait(stage) {
+
+  if (
+    typeof portraits !== "undefined" &&
+    Array.isArray(portraits)
+  ) {
+    return portraits[stage] || "";
+  }
+
+  return "";
 
 }
 
@@ -785,34 +806,41 @@ function drawFace() {
 
   const color = available
     ? `hsl(${110-v*1.1},90%,55%)`
-    : '#777';
+    : "#777";
 
-  $('score').textContent =
-    available ? v+'%' : '--';
+  $("score").textContent =
+    available ? v+"%" : "--";
 
-  $('status').textContent =
+  $("status").textContent =
     available
     ? rageStages[stage].label
-    : 'AWAITING NEWS';
+    : "AWAITING NEWS";
 
-  $('score').style.color = color;
+  $("score").style.color = color;
 
-  $('status').style.color = color;
+  $("status").style.color = color;
 
-  $('face').src = portraits[stage];
+  const portrait = getPortrait(stage);
 
-  $('face').style.opacity =
-    available ? '1' : '.4';
+  if (portrait) {
+    $("face").src = portrait;
+    $("face").hidden = false;
+  } else {
+    $("face").hidden = true;
+  }
 
-  $('bars').replaceChildren(
+  $("face").style.opacity =
+    available ? "1" : ".4";
+
+  $("bars").replaceChildren(
     ...Array.from({length:25},(_,i) => {
 
-      const e = document.createElement('i');
+      const e = document.createElement("i");
 
       e.style.background =
         available && i*4<v
         ? `hsl(${110-i*4.5},90%,50%)`
-        : '#333';
+        : "#333";
 
       return e;
 
@@ -832,21 +860,23 @@ function drawStages() {
         clamp(SATIRE_LEVEL,0,100)/20
       );
 
-  $('stageGrid').innerHTML =
+  $("stageGrid").innerHTML =
     rageStages.map((stage,i) => `
 
       <div
         class="stage-card
-        ${i===selectedStage?'active':''}"
+        ${i===selectedStage?"active":""}"
         style="--stage-color:${stage.color}">
 
-        <img src="${portraits[i]}"
-             alt="${stage.label} caricature">
+        ${getPortrait(i)
+          ? `<img src="${getPortrait(i)}"
+                  alt="${stage.label} caricature">`
+          : ""}
 
         <div class="stage-number"
              style="color:${stage.color}">
 
-          ${String(stage.value).padStart(2,'0')}%
+          ${String(stage.value).padStart(2,"0")}%
 
         </div>
 
@@ -863,11 +893,11 @@ function drawStages() {
 
         ${i===selectedStage
           ? '<div class="stage-current">▲ CURRENT STAGE</div>'
-          : ''}
+          : ""}
 
       </div>
 
-    `).join('');
+    `).join("");
 
 }
 
@@ -876,33 +906,33 @@ function drawStages() {
 function ageLabel(minutes) {
 
   if (!Number.isFinite(minutes)) {
-    return 'Time unavailable';
+    return "Time unavailable";
   }
 
   if (minutes < 1) {
-    return 'Just now';
+    return "Just now";
   }
 
   if (minutes < 60) {
-    return minutes+' min ago';
+    return minutes+" min ago";
   }
 
   const hours = Math.floor(minutes/60);
 
   const remaining = minutes%60;
 
-  return hours+'h '+remaining+'m ago';
+  return hours+"h "+remaining+"m ago";
 
 }
 
 function istDay(timestamp) {
 
-  return new Intl.DateTimeFormat('en-GB',{
+  return new Intl.DateTimeFormat("en-GB",{
 
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
 
   }).format(
     new Date(timestamp*1000)
@@ -914,9 +944,9 @@ function istDay(timestamp) {
 
 function drawNews(d) {
 
-  $('left').replaceChildren();
+  $("left").replaceChildren();
 
-  $('right').replaceChildren();
+  $("right").replaceChildren();
 
   const now = Date.now()/1000;
 
@@ -950,9 +980,9 @@ function drawNews(d) {
       minutes,
 
       freshness:
-        minutes<15 ? 'BREAKING' :
-        minutes<60 ? 'JUST IN' :
-        'TODAY'
+        minutes<15 ? "BREAKING" :
+        minutes<60 ? "JUST IN" :
+        "TODAY"
 
     };
 
@@ -968,70 +998,71 @@ function drawNews(d) {
 
   drawStages();
 
-  $('scoreExplanation').textContent =
+  $("scoreExplanation").textContent =
     SATIRE_LEVEL === null
 
-    ? 'Not enough current news to calculate an index.'
+    ? "Not enough current news to calculate an index."
 
-    : 'Calculated from '+events.length+
-      ' recent political headline(s). '+
-      'Newer developments carry more weight.';
+    : "Satirical score based on "+
+      events.length+
+      " recent political headline(s). "+
+      "Newer developments carry more weight.";
 
   /* DRAW HEADLINES */
 
   events.forEach((e,i) => {
 
-    const a = document.createElement('article');
+    const a = document.createElement("article");
 
-    const p = document.createElement('b');
+    const p = document.createElement("b");
 
-    const l = document.createElement('a');
+    const l = document.createElement("a");
 
-    const s = document.createElement('small');
+    const s = document.createElement("small");
 
     const freshness = e.freshness;
 
     p.textContent =
-      freshness === 'BREAKING'
-      ? '● BREAKING'
+      freshness === "BREAKING"
+      ? "● BREAKING"
       : freshness;
 
-    p.className = 'news-label';
+    p.className = "news-label";
 
     a.className =
-      freshness === 'BREAKING' ? 'breaking' :
-      freshness === 'JUST IN' ? 'just-in' :
-      'today';
+      freshness === "BREAKING" ? "breaking" :
+      freshness === "JUST IN" ? "just-in" :
+      "today";
 
     l.textContent = e.title;
 
     l.href =
-      typeof e.url === 'string' &&
-      e.url.startsWith('https://')
+      typeof e.url === "string" &&
+      e.url.startsWith("https://")
       ? e.url
-      : '#';
+      : "#";
 
-    l.target = '_blank';
+    l.target = "_blank";
 
-    l.rel = 'noopener noreferrer';
+    l.rel = "noopener noreferrer";
 
     s.textContent =
 
-      (e.source || 'News report')+
+      (e.source || "News report")+
 
-      ' · '+
+      " · "+
 
-      (e.date || '')+
+      (e.date || "")+
 
-      ' · '+
+      " · "+
 
       ageLabel(e.minutes);
 
     a.append(p,l,s);
 
-    a.style.animationDelay = i*.15+'s';
+    a.style.animationDelay = i*.15+"s";
 
-    $(i%2?'right':'left').append(a);
+    $(i%2?"right":"left").append(a);
 
   });
 
@@ -1039,65 +1070,65 @@ function drawNews(d) {
     e => e.minutes<15
   ).length;
 
-  $('updated').textContent =
+  $("updated").textContent =
 
     d.checked
 
-    ? 'News checked: '+
+    ? "News checked: "+
 
       new Date(d.checked*1000)
-        .toLocaleString('en-IN',{
+        .toLocaleString("en-IN",{
 
-          timeZone: 'Asia/Kolkata'
+          timeZone: "Asia/Kolkata"
 
-        })+' IST'
+        })+" IST"
 
-    : 'News update time unavailable';
+    : "News update time unavailable";
 
   /* NEWS FEED STATUS */
 
   if (d.stale) {
 
-    $('feedStatus').textContent =
-      '● CACHED NEWS';
+    $("feedStatus").textContent =
+      "● CACHED NEWS";
 
-    $('feedStatus').style.color =
-      '#ff9a32';
+    $("feedStatus").style.color =
+      "#ff9a32";
 
-    $('message').textContent =
-      'News refresh failed. Index based on available cached headlines.';
+    $("message").textContent =
+      "News refresh failed. Index based on available cached headlines.";
 
   } else if (d.errors && d.errors.length) {
 
-    $('feedStatus').textContent =
-      '● PARTIAL NEWS FEED';
+    $("feedStatus").textContent =
+      "● PARTIAL NEWS FEED";
 
-    $('feedStatus').style.color =
-      '#ff9a32';
+    $("feedStatus").style.color =
+      "#ff9a32";
 
-    $('message').textContent =
-      'Some news feeds are unavailable. Index based on available reports.';
+    $("message").textContent =
+      "Some news feeds are unavailable. Index based on available reports.";
 
   } else {
 
-    $('feedStatus').textContent =
-      '● NEWS FEED CONNECTED';
+    $("feedStatus").textContent =
+      "● NEWS FEED CONNECTED";
 
-    $('feedStatus').style.color =
-      '#83db65';
+    $("feedStatus").style.color =
+      "#83db65";
 
-    $('message').textContent =
+    $("message").textContent =
 
       breakingCount
 
       ? breakingCount+
-        ' breaking update(s) in the last 15 minutes. Checking every 60 seconds.'
+        " breaking update(s) in the last 15 minutes. Checking every 60 seconds."
 
       : events.length
 
-      ? 'No fresh drama in the last 15 minutes. Showing today’s news.'
+      ? "No fresh drama in the last 15 minutes. Showing today's news."
 
-      : 'No relevant headlines from today found. Checking again in 60 seconds.';
+      : "No relevant headlines from today found. Checking again in 60 seconds.";
 
   }
 
@@ -1115,21 +1146,29 @@ async function refresh() {
 
   refreshing = true;
 
-  $('refresh').disabled = true;
+  $("refresh").disabled = true;
 
-  $('refresh').textContent = 'UPDATING...';
+  $("refresh").textContent = "UPDATING...";
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    25000
+  );
 
   try {
 
-    const response = await fetch('/api/news',{
+    const response = await fetch("/api/news",{
 
-      cache: 'no-store'
+      cache: "no-store",
+      signal: controller.signal
 
     });
 
     if (!response.ok) {
 
-      throw new Error('News unavailable');
+      throw new Error("News unavailable");
 
     }
 
@@ -1140,6 +1179,8 @@ async function refresh() {
     drawNews(data);
 
   } catch(error) {
+
+    console.error("News update failed:",error);
 
     if (lastData) {
 
@@ -1156,28 +1197,29 @@ async function refresh() {
 
       drawStages();
 
-      $('scoreExplanation').textContent =
-        'Waiting for the news feed.';
+      $("scoreExplanation").textContent =
+        "Waiting for the news feed.";
 
     }
 
-    $('feedStatus').textContent =
-      '● NEWS FEED UNAVAILABLE';
+    $("feedStatus").textContent =
+      "● NEWS FEED UNAVAILABLE";
 
-    $('feedStatus').style.color =
-      '#ff9a32';
+    $("feedStatus").style.color =
+      "#ff9a32";
 
-    $('message').textContent =
-      'News server unavailable. Retrying in 60 seconds.';
+    $("message").textContent =
+      "News server unavailable. Retrying automatically.";
 
   } finally {
 
+    clearTimeout(timeout);
+
     refreshing = false;
 
-    $('refresh').disabled = false;
+    $("refresh").disabled = false;
 
-    $('refresh').textContent =
-      'REFRESH NEWS';
+    $("refresh").textContent = "REFRESH NEWS";
 
   }
 
@@ -1189,7 +1231,7 @@ drawFace();
 
 drawStages();
 
-$('refresh').onclick = refresh;
+$("refresh").onclick = refresh;
 
 refresh();
 
