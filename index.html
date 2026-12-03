@@ -379,5 +379,181 @@ refresh();
 setInterval(refresh,900000);
 
 </script>
+  
+<style>
+.stage-index {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 30px 24px;
+  border-top: 2px solid #555;
+  text-align: center;
+}
+
+.stage-index h2 {
+  font-size: clamp(24px,4vw,36px);
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.stage-subtitle {
+  color: #999;
+  margin-bottom: 35px;
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 12px;
+}
+
+.stage-card {
+  border: 1px solid #333;
+  padding: 15px 8px;
+  background: #101010;
+  transition: transform .2s;
+}
+
+.stage-card:hover {
+  transform: translateY(-6px);
+  background: #181818;
+}
+
+.stage-card img {
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.stage-number {
+  font-size: 32px;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.stage-label {
+  font-size: 12px;
+  font-weight: bold;
+  min-height: 30px;
+}
+
+.stage-copy {
+  font-size: 12px;
+  color: #aaa;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.stage-card.active {
+  border: 2px solid #ff3020;
+  background: #200b08;
+}
+
+.stage-current {
+  font-size: 10px;
+  color: #ff4932;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+@media(max-width:700px) {
+  .stage-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+
+@media(max-width:380px) {
+  .stage-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+</style>
+
+<section class="stage-index">
+
+  <h2>THE SIX STAGES OF PISSED.</h2>
+
+  <p class="stage-subtitle">
+    From inner peace to outer combustion.
+  </p>
+
+  <div class="stage-grid" id="stageGrid"></div>
+
+  <p style="color:#666;font-size:11px;margin-top:30px">
+    Six expressions. One fictional thermometer.
+    Political satire, not a psychological assessment.
+  </p>
+
+</section>
+
+<script>
+const rageStages = [
+  {
+    value: 0,
+    label: 'CHILLED',
+    copy: 'Inner peace. Outer silence.',
+    color: '#71d65b'
+  },
+  {
+    value: 20,
+    label: 'SLIGHTLY TRIGGERED',
+    copy: 'The eyebrow has entered the chat.',
+    color: '#b7d94b'
+  },
+  {
+    value: 40,
+    label: 'ANNOYED',
+    copy: 'The smile is now in opposition.',
+    color: '#f5d442'
+  },
+  {
+    value: 60,
+    label: 'HEATING UP',
+    copy: 'Deep breaths. Shallow patience.',
+    color: '#ff9a32'
+  },
+  {
+    value: 80,
+    label: 'VERY PISSED',
+    copy: 'Running out of diplomatic vocabulary.',
+    color: '#ff5632'
+  },
+  {
+    value: 100,
+    label: 'FULL MELTDOWN',
+    copy: 'Even the pixels are sweating.',
+    color: '#ff2020'
+  }
+];
+
+const selectedStage = Math.round(SATIRE_LEVEL / 20);
+
+document.getElementById('stageGrid').innerHTML =
+  rageStages.map((stage,i) => `
+    <div class="stage-card ${i === selectedStage ? 'active' : ''}">
+
+      <img src="${portraits[i]}"
+           alt="${stage.label} pixel caricature">
+
+      <div class="stage-number"
+           style="color:${stage.color}">
+        ${String(stage.value).padStart(2,'0')}%
+      </div>
+
+      <div class="stage-label"
+           style="color:${stage.color}">
+        ${stage.label}
+      </div>
+
+      <div class="stage-copy">
+        ${stage.copy}
+      </div>
+
+      ${i === selectedStage
+        ? '<div class="stage-current">▲ SELECTED EXPRESSION</div>'
+        : ''}
+
+    </div>
+  `).join('');
+</script>
+
 </body>
 </html>
